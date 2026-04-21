@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeChrononaut Cinematic Invite</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Helvetica Neue', sans-serif;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* cinema background */
+.bg {
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(255,255,255,0.05), black 70%),
+             url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?q=80&w=1200');
+  background-size:cover;
+  background-position:center;
+  filter:brightness(0.3);
+  z-index:-2;
+}
+
+/* vignette */
+.bg::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle, transparent 40%, black 100%);
+}
+
+.screen {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  transition:all 1s ease;
+}
+
+.hidden {
+  opacity:0;
+  transform:scale(1.05);
+  pointer-events:none;
+}
+
+h1 {
+  font-weight:500;
+  letter-spacing:3px;
+}
+
+.subtitle {
+  margin-top:10px;
+  font-size:0.9rem;
+  opacity:0.7;
+}
+
+button {
+  margin-top:30px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:black;
+  font-weight:600;
+}
+
+/* film grain */
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity:0.15;
+  pointer-events:none;
+}
+
+/* countdown */
+.year {
+  font-size:3.5rem;
+  letter-spacing:8px;
+  margin-top:20px;
+  animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity:1; }
+  to { opacity:0.75; }
+}
+
+/* portal */
+.portal {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+  filter:blur(8px);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform:scale(0.9); opacity:0.6; }
+  50% { transform:scale(1.1); opacity:1; }
+  100% { transform:scale(0.9); opacity:0.6; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- SCENE 1 -->
+<div id="s1" class="screen">
+  <h1>Somewhere in 2026</h1>
+  <div class="subtitle">a story is about to begin</div>
+</div>
+
+<!-- SCENE 2 -->
+<div id="s2" class="screen hidden">
+  <div class="subtitle">rewinding memory</div>
+  <div id="year" class="year">2026</div>
+</div>
+
+<!-- SCENE 3 -->
+<div id="s3" class="screen hidden">
+  <div class="portal"></div>
+  <h1 style="margin-top:20px;">DeChrononaut</h1>
+  <div class="subtitle">you are no longer watching</div>
+  <button onclick="enter()">enter</button>
+</div>
+
+<!-- SCENE 4 -->
+<div id="s4" class="screen hidden">
+  <h1>Welcome</h1>
+  <div class="subtitle">this is where your story begins</div>
+</div>
+
+<!-- SCENE 5 -->
+<div id="s5" class="screen hidden">
+  <h1>Final Scene</h1>
+  <div class="subtitle">see you here</div>
+  <iframe src="https://www.google.com/maps?q=-6.200000,106.816666&z=15&output=embed" width="300" height="200" style="border-radius:12px;margin-top:15px;"></iframe>
+</div>
+
+<script>
+setTimeout(()=>{
+  s1.classList.add('hidden');
+  s2.classList.remove('hidden');
+
+  let y=2026;
+  let el=document.getElementById('year');
+
+  let i=setInterval(()=>{
+    y--;
+    el.textContent=y;
+    if(y<=2000){
+      clearInterval(i);
+      setTimeout(()=>{
+        s2.classList.add('hidden');
+        s3.classList.remove('hidden');
+      },800);
+    }
+  },70);
+},2000);
+
+function enter(){
+  s3.classList.add('hidden');
+  s4.classList.remove('hidden');
+
+  setTimeout(()=>{
+    s4.classList.add('hidden');
+    s5.classList.remove('hidden');
+  },2500);
+}
+</script>
+
+</body>
+</html>
